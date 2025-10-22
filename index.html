@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="src/output.css">
+  <title>Cart System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="body">
+  <h1 class="header-title">Simple Cart System</h1>
+
+
+  <div class="grid grid-cols-2 gap-4">
+    
+
+    <div class="bg-blue-200 rounded-2xl p-4 shadow-lg">
+      <h2 class="text-center font-semibold mb-4 text-lg text-blue-800">Products</h2>
+
+      <div class="bg-blue-500 text-white rounded-xl p-4 mb-3 shadow-md hover:scale-105 transition-transform">
+        <h3 class="font-bold text-lg">Piattos</h3>
+        <p class="font-semibold mt-2">16.0 php</p>
+        <button class="add bg-white text-blue-600 font-semibold rounded-md px-3 py-1 mt-2 hover:bg-blue-100"
+                data-name="Piattos" data-price="16">
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="bg-blue-500 text-white rounded-xl p-4 mb-3 shadow-md hover:scale-105 transition-transform">
+        <h3 class="font-bold text-lg">Clover</h3>
+        <p class="font-semibold mt-2">10.0 php</p>
+        <button class="add bg-white text-blue-600 font-semibold rounded-md px-3 py-1 mt-2 hover:bg-blue-100"
+                data-name="Clover" data-price="10">
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="bg-blue-500 text-white rounded-xl p-4 mb-3 shadow-md hover:scale-105 transition-transform">
+        <h3 class="font-bold text-lg">Chicharon ni Mang Juan</h3>
+        <p class="font-semibold mt-2">10.0 php</p>
+        <button class="add bg-white text-blue-600 font-semibold rounded-md px-3 py-1 mt-2 hover:bg-blue-100"
+                data-name="Chicharon ni Mang Juan" data-price="10">
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="bg-blue-500 text-white rounded-xl p-4 mb-3 shadow-md hover:scale-105 transition-transform">
+        <h3 class="font-bold text-lg">Sirena</h3>
+        <p class="font-semibold mt-2">2.0 php</p>
+        <button class="add bg-white text-blue-600 font-semibold rounded-md px-3 py-1 mt-2 hover:bg-blue-100"
+                data-name="Sirena" data-price="2">
+          Add to Cart
+        </button>
+      </div>
+
+      <div class="bg-blue-500 text-white rounded-xl p-4 shadow-md hover:scale-105 transition-transform">
+        <h3 class="font-bold text-lg">Bangus</h3>
+        <p class="font-semibold mt-2">10.0 php</p>
+        <button class="add bg-white text-blue-600 font-semibold rounded-md px-3 py-1 mt-2 hover:bg-blue-100"
+                data-name="Bangus" data-price="10">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+
+
+    <div class="bg-blue-200 rounded-2xl p-4 shadow-lg">
+      <h2 class="text-center font-semibold mb-4 text-lg text-blue-800">Cart</h2>
+      <ul id="cartList" class="space-y-2 mb-4"></ul>
+
+
+      <div class="bg-white rounded-lg p-3 shadow text-blue-800 font-semibold text-center">
+        Total: <span id="totalPrice">0.0</span> php
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const buttons = document.querySelectorAll(".add");
+      const cartList = document.getElementById("cartList");
+      const totalPriceEl = document.getElementById("totalPrice");
+      let total = 0;
+
+      buttons.forEach(button => {
+        button.addEventListener("click", (e) => {
+          const name = e.target.getAttribute("data-name");
+          const price = parseFloat(e.target.getAttribute("data-price"));
+
+
+          const li = document.createElement("li");
+          li.textContent = `${name} - ${price.toFixed(1)} php`;
+          li.className = "bg-white p-2 rounded-md shadow text-blue-700";
+          cartList.append(li);
+
+          total += price;
+          totalPriceEl.textContent = total.toFixed(1);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
